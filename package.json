@@ -1,6 +1,6 @@
 {
   "name": "@dnbhq/cspell-config",
-  "description": "Shared CSpell configuration and dictionary for DNBHQ projects.",
+  "description": "Shared CSpell configuration and dictionary for @davidsneighbour's projects.",
   "version": "0.0.0",
   "license": "MIT",
   "private": false,
