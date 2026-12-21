@@ -1,0 +1,49 @@
+# Shared terms for DNBHQ projects.
+# One term per line, sorted within each section. Matching ignores case.
+# Add a term only if more than one project uses it and CSpell does not know it.
+
+# Names and brands
+Davidsneighbour
+DNBHQ
+Kollitsch
+Skillwerk
+
+# Places
+Bophut
+Chaweng
+Maenam
+Phangan
+Phuket
+Samui
+
+# Tools and packages
+katex
+lintstaged
+textlint
+wireit
+
+# Technical vocabulary
+crosspost
+dialog
+dialogs
+DMARC
+frontmatter
+HMAC
+HSTS
+nosniff
+nvmrc
+pipefail
+scratchpad
+toggleable
+WCAG
+
+# British forms that flagWords suggests, but CSpell does not know
+deserialisation
+deserialise
+deserialised
+deserialises
+deserialising
+parameterisation
+parameterises
+parameterising
+serialiser

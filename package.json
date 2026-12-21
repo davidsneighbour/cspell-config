@@ -1,0 +1,86 @@
+{
+  "name": "@dnbhq/cspell-config",
+  "description": "Shared CSpell configuration and dictionary for DNBHQ projects.",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidsneighbour/cspell-config.git"
+  },
+  "author": "Patrick Kollitsch <davidsneighbourdev+gh@gmail.com> (https://davids-neighbour.com)",
+  "bugs": "https://github.com/davidsneighbour/cspell-config/issues",
+  "homepage": "https://github.com/davidsneighbour/cspell-config#readme",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@dnbhq/biome-config": "1.1.3",
+    "@dnbhq/markdownlint-config": "2.0.1",
+    "@dnbhq/release-config": "2.0.3",
+    "@release-it/conventional-changelog": "12.0.2",
+    "cspell": "10.7.0",
+    "lint-staged": "17.7.1",
+    "release-it": "21.3.0",
+    "simple-git-hooks": "2.14.0"
+  },
+  "peerDependencies": {
+    "cspell": ">=10.0.0 <11"
+  },
+  "scripts": {
+    "check": "npm run lint && npm run lint:markdown && npm run spellcheck",
+    "lint": "biome check",
+    "lint:markdown": "markdownlint-cli2 --config ./node_modules/@dnbhq/markdownlint-config/.markdownlint-cli2.jsonc README.md AGENTS.md CLAUDE.md",
+    "lint:staged": "lint-staged",
+    "prepare": "simple-git-hooks",
+    "release": "release-it --ci",
+    "release:dry": "release-it --dry-run",
+    "spellcheck": "cspell lint --no-progress --dot .",
+    "test": "npm run check && node --test test/*.test.js"
+  },
+  "main": "config.json",
+  "files": [
+    "config.json",
+    "dict/terms.txt",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "exports": {
+    ".": "./config.json",
+    "./config": "./config.json",
+    "./config.json": "./config.json",
+    "./dict/terms.txt": "./dict/terms.txt"
+  },
+  "lint-staged": {
+    "*.{js,json,ts,yaml,yml}": [
+      "biome check --write --no-errors-on-unmatched"
+    ],
+    "*.md": [
+      "markdownlint-cli2 --config ./node_modules/@dnbhq/markdownlint-config/.markdownlint-cli2.jsonc --fix --no-globs"
+    ],
+    "*": [
+      "cspell lint --no-progress --no-must-find-files"
+    ]
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged --allow-empty"
+  },
+  "type": "module",
+  "overrides": {
+    "get-uri": {
+      "basic-ftp": "^6.2.1"
+    },
+    "release-it": {
+      "undici": "^7.29.1"
+    },
+    "micromark-extension-math": {
+      "katex": "^0.19.1"
+    }
+  }
+}
